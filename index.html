@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApexScan | Advanced API Security Audit Platform</title>
+    <meta name="description" content="Professional API Security Risk Analysis and Audit Platform. Identify vulnerabilities, assess risks, and secure your SaaS endpoints.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="https://img.icons8.com/isometric-line/100/security-shield.png">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <div class="logo-icon"></div>
+                <h1>APEX<span>SCAN</span></h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li class="nav-item active" data-view="dashboard">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                        <span>Dashboard</span>
+                    </li>
+                    <li class="nav-item" data-view="scanner">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        <span>API Scanner</span>
+                    </li>
+                    <li class="nav-item" data-view="audits">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                        <span>Risk Reports</span>
+                    </li>
+                    <li class="nav-item" data-view="library">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                        <span>Threat Intel</span>
+                    </li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=00D1FF&color=fff" alt="User">
+                    <div class="user-info">
+                        <span class="user-name">Security Analyst</span>
+                        <span class="user-role">Enterprise Access</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="search-bar">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="gray" stroke-width="2" fill="none"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    <input type="text" placeholder="Search documentation, assets, or endpoints...">
+                </div>
+                <div class="actions">
+                    <button class="btn btn-secondary">
+                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                    </button>
+                    <button class="btn btn-primary btn-glow" id="newScanBtn">NEW SCAN</button>
+                </div>
+            </header>
+
+            <div class="content-wrapper" id="viewContainer">
+                <!-- Dashboard View -->
+                <section id="dashboardView" class="view active">
+                    <div class="welcome-header">
+                        <h2>Infrastructure Overview</h2>
+                        <p>Real-time security posture of your connected API endpoints.</p>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon blue">
+                                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                            </div>
+                            <div class="stat-value">2,482</div>
+                            <div class="stat-label">Total Requests Analyzed</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon red">
+                                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                            </div>
+                            <div class="stat-value">12</div>
+                            <div class="stat-label">Critical Findings</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon yellow">
+                                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                            </div>
+                            <div class="stat-value">34</div>
+                            <div class="stat-label">Warnings Identified</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon green">
+                                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><polyline points="22 11.08 12 21 2 11.08 2 11.08"></polyline></svg>
+                            </div>
+                            <div class="stat-value">98.2%</div>
+                            <div class="stat-label">Security Score</div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-bottom">
+                        <div class="recent-scans-panel">
+                            <h3>Recent Security Audits</h3>
+                            <div class="audit-list">
+                                <div class="audit-item">
+                                    <div class="audit-meta">
+                                        <span class="audit-target">https://api.saas-platform.com/v1</span>
+                                        <span class="audit-date">2 hours ago</span>
+                                    </div>
+                                    <div class="audit-status secure">Secure</div>
+                                </div>
+                                <div class="audit-item">
+                                    <div class="audit-meta">
+                                        <span class="audit-target">https://jsonplaceholder.typicode.com</span>
+                                        <span class="audit-date">5 hours ago</span>
+                                    </div>
+                                    <div class="audit-status warning">Needs Review</div>
+                                </div>
+                                <div class="audit-item">
+                                    <div class="audit-meta">
+                                        <span class="audit-target">https://reqres.in/api/users</span>
+                                        <span class="audit-date">1 day ago</span>
+                                    </div>
+                                    <div class="audit-status danger">Critical Vulnerability</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="threat-map-panel">
+                            <h3>Global Traffic Analysis</h3>
+                            <div class="map-placeholder">
+                                <div class="scanning-lines"></div>
+                                <span>INITIALIZING GEOSPATIAL ENGINE...</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Scanner View -->
+                <section id="scannerView" class="view">
+                    <div class="scanner-header">
+                        <h2>API Audit Engine</h2>
+                        <p>Analyze endpoints for OWASP API Top 10 vulnerabilities.</p>
+                    </div>
+                    
+                    <div class="scanner-controls">
+                        <div class="input-group">
+                            <select id="methodSelect">
+                                <option value="GET">GET</option>
+                                <option value="POST">POST</option>
+                                <option value="PUT">PUT</option>
+                                <option value="DELETE">DELETE</option>
+                            </select>
+                            <input type="text" id="apiUrlInput" placeholder="Enter API Endpoint (e.g. https://jsonplaceholder.typicode.com/posts/1)">
+                            <button class="btn btn-primary" id="startScanBtn">INITIALIZE AUDIT</button>
+                        </div>
+                        <div class="scanner-options">
+                            <label><input type="checkbox" checked> Deep Header Inspection</label>
+                            <label><input type="checkbox" checked> Rate Limit Probing</label>
+                            <label><input type="checkbox"> Auth Token Validation</label>
+                        </div>
+                    </div>
+
+                    <div class="scanner-workspace">
+                        <div class="terminal-panel">
+                            <div class="terminal-header">
+                                <div class="terminal-dots">
+                                    <span></span><span></span><span></span>
+                                </div>
+                                <div class="terminal-title">AUDIT_CONSOLE_STREAM</div>
+                            </div>
+                            <div class="terminal-body" id="scanTerminal">
+                                <div class="terminal-line system">SYSTEM: APEXSCAN 4.2.0 INITIALIZED</div>
+                                <div class="terminal-line system">SYSTEM: READY FOR TARGET ACQUISITION...</div>
+                            </div>
+                        </div>
+                        
+                        <div class="findings-panel">
+                            <div class="panel-header">
+                                <h3>Audit Findings</h3>
+                                <span class="finding-count" id="findingCount">0</span>
+                            </div>
+                            <div class="findings-list" id="findingsList">
+                                <div class="empty-state">
+                                    <svg viewBox="0 0 24 24" width="48" height="48" stroke="currentColor" stroke-width="1" fill="none"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                                    <p>No active scan in progress. Input a URL to begin.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Reports View -->
+                <section id="auditsView" class="view">
+                    <div class="reports-header">
+                        <h2>Compliance & Risk Reports</h2>
+                        <p>Download professional security audit reports for regulatory compliance.</p>
+                    </div>
+                    <div class="reports-grid" id="reportsGrid">
+                        <!-- Report cards will be injected here -->
+                    </div>
+                </section>
+
+                <!-- Library View -->
+                <section id="libraryView" class="view">
+                    <div class="library-header">
+                        <h2>Threat Intelligence Library</h2>
+                        <p>Comprehensive guide to modern API security threats and remediation.</p>
+                    </div>
+                    <div class="library-content">
+                        <div class="threat-card">
+                            <div class="threat-badge red">API1:2023</div>
+                            <h4>Broken Object Level Authorization (BOLA)</h4>
+                            <p>Endpoints that do not validate if the user has access to the requested object. Attackers can access sensitive data by changing the ID in the URL.</p>
+                            <div class="remediation">
+                                <strong>Remediation:</strong> Implement proper authorization checks at the object level for every request.
+                            </div>
+                        </div>
+                        <div class="threat-card">
+                            <div class="threat-badge red">API2:2023</div>
+                            <h4>Broken Authentication</h4>
+                            <p>Weaknesses in authentication mechanisms allow attackers to compromise tokens or exploit flaws to assume other users' identities.</p>
+                            <div class="remediation">
+                                <strong>Remediation:</strong> Use OAuth 2.0/OIDC. Implement strong password policies and MFA.
+                            </div>
+                        </div>
+                        <div class="threat-card">
+                            <div class="threat-badge orange">API3:2023</div>
+                            <h4>Broken Object Property Level Authorization</h4>
+                            <p>Excessive data exposure where an API returns more information than needed, relying on the client to filter it.</p>
+                            <div class="remediation">
+                                <strong>Remediation:</strong> Only return necessary fields. Implement schema validation.
+                            </div>
+                        </div>
+                        <div class="threat-card">
+                            <div class="threat-badge yellow">API4:2023</div>
+                            <h4>Unrestricted Resource Consumption</h4>
+                            <p>Lack of rate limiting or resource constraints allows DoS attacks or excessive bill consumption.</p>
+                            <div class="remediation">
+                                <strong>Remediation:</strong> Implement rate limiting, payload size limits, and timeouts.
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification system -->
+    <div id="notificationContainer"></div>
+
+    <!-- Overlay Loader -->
+    <div id="globalLoader" class="loader-overlay hidden">
+        <div class="cyber-loader"></div>
+        <p>RECRYPTING DATA STREAM...</p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
